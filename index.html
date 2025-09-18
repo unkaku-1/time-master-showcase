@@ -50,34 +50,60 @@
     <style>
         html {
             scroll-behavior: smooth;
-            scroll-snap-type: y mandatory;
         }
         
         .section {
-            scroll-snap-align: start;
             min-height: 100vh;
         }
         
         .gradient-text {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #007AFF 0%, #5856D6 50%, #AF52DE 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
         
         .glass-effect {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
         }
         
         .hover-lift {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
         
         .hover-lift:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+        
+        .apple-button {
+            background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+            border: none;
+            border-radius: 980px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 20px rgba(0, 122, 255, 0.3);
+        }
+        
+        .apple-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 122, 255, 0.4);
+            background: linear-gradient(135deg, #0056CC 0%, #4A4A9F 100%);
+        }
+        
+        .apple-button-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 980px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .apple-button-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
         }
         
         .fade-in {
@@ -136,18 +162,19 @@
                 它是让您的团队效率提升 <span class="text-blue-400 font-bold">300%</span> 的智能工作伙伴
             </p>
             <div class="flex flex-col sm:flex-row gap-6 justify-center fade-in">
-                <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold transition-all hover-lift font-zh">
+                <button class="apple-button text-white px-10 py-4 text-lg font-semibold font-zh">
                     立即体验
                 </button>
-                <button class="border border-gray-600 hover:border-gray-400 text-white px-8 py-4 rounded-2xl text-lg font-semibold transition-all hover-lift font-zh">
+                <button class="apple-button-secondary text-white px-10 py-4 text-lg font-semibold font-zh">
                     观看演示
                 </button>
             </div>
         </div>
         
         <!-- Floating Elements -->
-        <div class="absolute top-20 left-10 w-20 h-20 bg-blue-500/20 rounded-full blur-xl animate-pulse"></div>
-        <div class="absolute bottom-20 right-10 w-32 h-32 bg-purple-500/20 rounded-full blur-xl animate-pulse"></div>
+        <div class="absolute top-20 left-10 w-32 h-32 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-20 right-10 w-40 h-40 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute top-1/2 left-1/4 w-24 h-24 bg-gradient-to-r from-cyan-500/15 to-blue-500/15 rounded-full blur-2xl animate-pulse"></div>
     </section>
 
     <!-- Problem Section -->
@@ -213,7 +240,7 @@
             
             <div class="grid md:grid-cols-3 gap-8">
                 <div class="glass-effect rounded-3xl p-8 hover-lift scale-in">
-                    <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mb-6">
                         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
                         </svg>
@@ -225,7 +252,7 @@
                 </div>
                 
                 <div class="glass-effect rounded-3xl p-8 hover-lift scale-in">
-                    <div class="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center mb-6">
                         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                         </svg>
@@ -237,7 +264,7 @@
                 </div>
                 
                 <div class="glass-effect rounded-3xl p-8 hover-lift scale-in">
-                    <div class="w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6">
                         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
                         </svg>
@@ -554,10 +581,10 @@
                 立即部署 Time Master Enterprise，让您的团队体验前所未有的工作效率
             </p>
             <div class="flex flex-col sm:flex-row gap-6 justify-center fade-in">
-                <button class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-12 py-4 rounded-2xl text-lg font-semibold transition-all hover-lift font-zh">
+                <button class="apple-button text-white px-12 py-4 text-lg font-semibold font-zh">
                     开始免费试用
                 </button>
-                <button class="border border-gray-600 hover:border-gray-400 text-white px-12 py-4 rounded-2xl text-lg font-semibold transition-all hover-lift font-zh">
+                <button class="apple-button-secondary text-white px-12 py-4 text-lg font-semibold font-zh">
                     联系销售团队
                 </button>
             </div>
@@ -578,10 +605,10 @@
     </footer>
 
     <script>
-        // Animation on scroll
+        // Animation on scroll with Apple-style easing
         const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
         };
 
         const observer = new IntersectionObserver((entries) => {
@@ -593,9 +620,10 @@
                         anime({
                             targets: element,
                             opacity: [0, 1],
-                            translateY: [30, 0],
-                            duration: 800,
-                            easing: 'easeOutQuart'
+                            translateY: [40, 0],
+                            duration: 1200,
+                            easing: 'cubicBezier(0.25, 0.46, 0.45, 0.94)',
+                            delay: anime.stagger(100)
                         });
                     }
                     
@@ -603,9 +631,9 @@
                         anime({
                             targets: element,
                             opacity: [0, 1],
-                            translateX: [-50, 0],
-                            duration: 800,
-                            easing: 'easeOutQuart'
+                            translateX: [-80, 0],
+                            duration: 1000,
+                            easing: 'cubicBezier(0.25, 0.46, 0.45, 0.94)'
                         });
                     }
                     
@@ -613,9 +641,9 @@
                         anime({
                             targets: element,
                             opacity: [0, 1],
-                            translateX: [50, 0],
-                            duration: 800,
-                            easing: 'easeOutQuart'
+                            translateX: [80, 0],
+                            duration: 1000,
+                            easing: 'cubicBezier(0.25, 0.46, 0.45, 0.94)'
                         });
                     }
                     
@@ -623,9 +651,10 @@
                         anime({
                             targets: element,
                             opacity: [0, 1],
-                            scale: [0.8, 1],
+                            scale: [0.9, 1],
                             duration: 800,
-                            easing: 'easeOutQuart'
+                            easing: 'cubicBezier(0.25, 0.46, 0.45, 0.94)',
+                            delay: anime.stagger(150)
                         });
                     }
                 }
