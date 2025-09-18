@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Master Enterprise - 企业级任务管理解决方案</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Nunito', 'Noto Sans SC', 'sans-serif'],
+                        'zh': ['Noto Sans SC', 'Nunito', 'sans-serif']
+                    },
+                    colors: {
+                        'apple-gray': {
+                            50: '#f9fafb',
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                            950: '#030712'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+        
+        .section {
+            scroll-snap-align: start;
+            min-height: 100vh;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+    </style>
+</head>
+
+<body class="bg-apple-gray-950 text-white font-sans overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-effect">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">TM</span>
+                    </div>
+                    <span class="font-bold text-lg font-zh">Time Master Enterprise</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hero" class="hover:text-blue-400 transition-colors">首页</a>
+                    <a href="#features" class="hover:text-blue-400 transition-colors">功能特色</a>
+                    <a href="#comparison" class="hover:text-blue-400 transition-colors">产品对比</a>
+                    <a href="#benefits" class="hover:text-blue-400 transition-colors">企业价值</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="section flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/20 to-purple-900/20"></div>
+        <div class="relative z-10 text-center max-w-6xl mx-auto px-4">
+            <h1 class="text-6xl md:text-8xl font-black mb-6 fade-in">
+                <span class="gradient-text font-zh">重新定义</span><br>
+                <span class="text-white">任务管理</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto fade-in font-zh">
+                Time Master Enterprise 不只是一个任务管理工具<br>
+                它是让您的团队效率提升 <span class="text-blue-400 font-bold">300%</span> 的智能工作伙伴
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center fade-in">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold transition-all hover-lift font-zh">
+                    立即体验
+                </button>
+                <button class="border border-gray-600 hover:border-gray-400 text-white px-8 py-4 rounded-2xl text-lg font-semibold transition-all hover-lift font-zh">
+                    观看演示
+                </button>
+            </div>
+        </div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-blue-500/20 rounded-full blur-xl animate-pulse"></div>
+        <div class="absolute bottom-20 right-10 w-32 h-32 bg-purple-500/20 rounded-full blur-xl animate-pulse"></div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="section flex items-center bg-apple-gray-900">
+        <div class="max-w-7xl mx-auto px-4 py-20">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="slide-in-left">
+                    <h2 class="text-5xl font-bold mb-8 font-zh">
+                        您的团队是否正在<br>
+                        <span class="text-red-400">浪费时间</span>？
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex-shrink-0 mt-1"></div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2 font-zh">Outlook 提醒太简单</h3>
+                                <p class="text-gray-400 font-zh">只能设置基本提醒，无法智能排序任务优先级</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex-shrink-0 mt-1"></div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2 font-zh">Microsoft Planner 功能分散</h3>
+                                <p class="text-gray-400 font-zh">需要在多个界面间切换，缺乏统一的工作视图</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-6 h-6 bg-red-500 rounded-full flex-shrink-0 mt-1"></div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2 font-zh">重要任务被遗忘</h3>
+                                <p class="text-gray-400 font-zh">没有智能优先级算法，重要工作经常被日常琐事掩盖</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-in-right">
+                    <div class="relative">
+                        <div class="glass-effect rounded-3xl p-8 hover-lift">
+                            <div class="text-center">
+                                <div class="text-6xl font-bold text-red-400 mb-4">73%</div>
+                                <p class="text-xl font-zh">的员工表示传统工具</p>
+                                <p class="text-xl font-zh">让他们<span class="text-red-400">更加混乱</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="section flex items-center">
+        <div class="max-w-7xl mx-auto px-4 py-20">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-5xl font-bold mb-6 font-zh">
+                    <span class="gradient-text">Time Master Enterprise</span><br>
+                    让工作变得简单
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto font-zh">
+                    基于艾森豪威尔矩阵的智能任务管理系统，让每个人都能专注于最重要的工作
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-effect rounded-3xl p-8 hover-lift scale-in">
+                    <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 font-zh">智能优先级</h3>
+                    <p class="text-gray-400 font-zh">
+                        自动计算任务重要性和紧急程度，确保您始终专注于最有价值的工作
+                    </p>
+                </div>
+                
+                <div class="glass-effect rounded-3xl p-8 hover-lift scale-in">
+                    <div class="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 font-zh">团队协作</h3>
+                    <p class="text-gray-400 font-zh">
+                        与企业 LDAP 无缝集成，让团队成员轻松协作，管理者实时掌握进度
+                    </p>
+                </div>
+                
+                <div class="glass-effect rounded-3xl p-8 hover-lift scale-in">
+                    <div class="w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 font-zh">数据洞察</h3>
+                    <p class="text-gray-400 font-zh">
+                        详细的工作效率报表，帮助管理者发现瓶颈，优化团队表现
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section bg-apple-gray-900">
+        <div class="max-w-7xl mx-auto px-4 py-20">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-5xl font-bold mb-6 font-zh">强大功能，简单易用</h2>
+                <p class="text-xl text-gray-400 font-zh">每个功能都经过精心设计，让复杂的工作管理变得轻松愉快</p>
+            </div>
+            
+            <div class="space-y-20">
+                <!-- Feature 1 -->
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="slide-in-left">
+                        <h3 class="text-4xl font-bold mb-6 font-zh">
+                            智能任务排序<br>
+                            <span class="text-blue-400">让重要的事情先做</span>
+                        </h3>
+                        <p class="text-xl text-gray-400 mb-8 font-zh">
+                            基于艾森豪威尔矩阵的科学算法，自动分析任务的重要性和紧急程度。
+                            不再为"先做什么"而烦恼，系统会告诉您最佳的工作顺序。
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="font-zh">自动计算任务优先级</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="font-zh">考虑截止日期和依赖关系</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                                <span class="font-zh">动态调整工作计划</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-in-right">
+                        <div class="glass-effect rounded-3xl p-8">
+                            <div id="priority-chart" style="width: 100%; height: 300px;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="slide-in-left order-2 md:order-1">
+                        <div class="glass-effect rounded-3xl p-8">
+                            <div class="space-y-4">
+                                <div class="bg-green-500/20 rounded-xl p-4">
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-zh">项目 A - 客户演示</span>
+                                        <span class="text-green-400 font-zh">已完成</span>
+                                    </div>
+                                    <div class="text-sm text-gray-400 mt-2 font-zh">3个子任务全部完成</div>
+                                </div>
+                                <div class="bg-yellow-500/20 rounded-xl p-4">
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-zh">项目 B - 系统升级</span>
+                                        <span class="text-yellow-400 font-zh">进行中</span>
+                                    </div>
+                                    <div class="text-sm text-gray-400 mt-2 font-zh">2/5 子任务完成</div>
+                                </div>
+                                <div class="bg-blue-500/20 rounded-xl p-4">
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-zh">项目 C - 新功能开发</span>
+                                        <span class="text-blue-400 font-zh">计划中</span>
+                                    </div>
+                                    <div class="text-sm text-gray-400 mt-2 font-zh">等待前置任务完成</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide-in-right order-1 md:order-2">
+                        <h3 class="text-4xl font-bold mb-6 font-zh">
+                            子任务管理<br>
+                            <span class="text-green-400">大项目不再可怕</span>
+                        </h3>
+                        <p class="text-xl text-gray-400 mb-8 font-zh">
+                            将复杂项目分解为可管理的小任务，每个子任务都有独立的截止日期和优先级。
+                            系统会智能调整父任务的优先级，确保项目按时完成。
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <span class="font-zh">无限层级的子任务分解</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <span class="font-zh">独立的截止日期管理</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <span class="font-zh">自动进度汇总和提醒</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparison" class="section">
+        <div class="max-w-7xl mx-auto px-4 py-20">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-5xl font-bold mb-6 font-zh">
+                    为什么选择 <span class="gradient-text">Time Master</span>？
+                </h2>
+                <p class="text-xl text-gray-400 font-zh">与市场主流产品的详细对比</p>
+            </div>
+            
+            <div class="glass-effect rounded-3xl overflow-hidden scale-in">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-apple-gray-800">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-zh">功能特性</th>
+                                <th class="px-6 py-4 text-center font-zh">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg mb-2"></div>
+                                        <span class="font-bold">Time Master</span>
+                                    </div>
+                                </th>
+                                <th class="px-6 py-4 text-center font-zh">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-8 h-8 bg-blue-600 rounded-lg mb-2"></div>
+                                        <span>Outlook</span>
+                                    </div>
+                                </th>
+                                <th class="px-6 py-4 text-center font-zh">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-8 h-8 bg-purple-600 rounded-lg mb-2"></div>
+                                        <span>MS Planner</span>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-700">
+                            <tr>
+                                <td class="px-6 py-4 font-zh">智能优先级排序</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-green-400 text-2xl">✓</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-red-400 text-2xl">✗</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-yellow-400 text-2xl">△</span>
+                                </td>
+                            </tr>
+                            <tr class="bg-apple-gray-800/50">
+                                <td class="px-6 py-4 font-zh">子任务管理</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-green-400 text-2xl">✓</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-red-400 text-2xl">✗</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-green-400 text-2xl">✓</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-zh">团队协作</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-green-400 text-2xl">✓</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-yellow-400 text-2xl">△</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-green-400 text-2xl">✓</span>
+                                </td>
+                            </tr>
+                            <tr class="bg-apple-gray-800/50">
+                                <td class="px-6 py-4 font-zh">数据分析报表</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-green-400 text-2xl">✓</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-red-400 text-2xl">✗</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-yellow-400 text-2xl">△</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-zh">企业级安全</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-green-400 text-2xl">✓</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-green-400 text-2xl">✓</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-green-400 text-2xl">✓</span>
+                                </td>
+                            </tr>
+                            <tr class="bg-apple-gray-800/50">
+                                <td class="px-6 py-4 font-zh">学习成本</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-green-400 font-zh">极低</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-green-400 font-zh">低</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="text-yellow-400 font-zh">中等</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center fade-in">
+                <p class="text-lg text-gray-400 font-zh">
+                    <span class="text-green-400">✓ 完全支持</span> &nbsp;&nbsp;
+                    <span class="text-yellow-400">△ 部分支持</span> &nbsp;&nbsp;
+                    <span class="text-red-400">✗ 不支持</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="section bg-apple-gray-900">
+        <div class="max-w-7xl mx-auto px-4 py-20">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-5xl font-bold mb-6 font-zh">
+                    为企业带来的<span class="gradient-text">实际价值</span>
+                </h2>
+                <p class="text-xl text-gray-400 font-zh">不只是工具，更是企业效率提升的催化剂</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center scale-in">
+                    <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl font-bold text-white">3x</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 font-zh">工作效率</h3>
+                    <p class="text-gray-400 font-zh">智能排序让员工专注重要任务，平均效率提升300%</p>
+                </div>
+                
+                <div class="text-center scale-in">
+                    <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-blue-500 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl font-bold text-white">85%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 font-zh">按时完成率</h3>
+                    <p class="text-gray-400 font-zh">智能提醒和进度跟踪，项目按时完成率大幅提升</p>
+                </div>
+                
+                <div class="text-center scale-in">
+                    <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl font-bold text-white">50%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 font-zh">沟通成本</h3>
+                    <p class="text-gray-400 font-zh">透明的进度展示，减少不必要的会议和询问</p>
+                </div>
+                
+                <div class="text-center scale-in">
+                    <div class="w-20 h-20 bg-gradient-to-r from-orange-500 to-red-500 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl font-bold text-white">0</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 font-zh">学习成本</h3>
+                    <p class="text-gray-400 font-zh">直观的界面设计，员工无需培训即可上手使用</p>
+                </div>
+            </div>
+            
+            <div class="mt-20 glass-effect rounded-3xl p-12 fade-in">
+                <div class="text-center">
+                    <h3 class="text-3xl font-bold mb-8 font-zh">管理者的得力助手</h3>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div>
+                            <div class="text-4xl mb-4">📊</div>
+                            <h4 class="text-xl font-bold mb-2 font-zh">实时数据洞察</h4>
+                            <p class="text-gray-400 font-zh">团队工作量、完成率、瓶颈分析一目了然</p>
+                        </div>
+                        <div>
+                            <div class="text-4xl mb-4">🎯</div>
+                            <h4 class="text-xl font-bold mb-2 font-zh">目标达成跟踪</h4>
+                            <p class="text-gray-400 font-zh">自动生成进度报告，帮助制定更好的决策</p>
+                        </div>
+                        <div>
+                            <div class="text-4xl mb-4">⚡</div>
+                            <h4 class="text-xl font-bold mb-2 font-zh">快速问题定位</h4>
+                            <p class="text-gray-400 font-zh">及时发现项目风险，提前采取应对措施</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="section flex items-center">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <h2 class="text-5xl font-bold mb-6 fade-in font-zh">
+                准备好提升团队效率了吗？
+            </h2>
+            <p class="text-xl text-gray-400 mb-12 fade-in font-zh">
+                立即部署 Time Master Enterprise，让您的团队体验前所未有的工作效率
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center fade-in">
+                <button class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-12 py-4 rounded-2xl text-lg font-semibold transition-all hover-lift font-zh">
+                    开始免费试用
+                </button>
+                <button class="border border-gray-600 hover:border-gray-400 text-white px-12 py-4 rounded-2xl text-lg font-semibold transition-all hover-lift font-zh">
+                    联系销售团队
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-apple-gray-950 border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-3 mb-6">
+                <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">TM</span>
+                </div>
+                <span class="font-bold text-lg font-zh">Time Master Enterprise</span>
+            </div>
+            <p class="text-gray-400 font-zh">© 2025 Time Master Enterprise. 让工作更高效，让团队更出色。</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const element = entry.target;
+                    
+                    if (element.classList.contains('fade-in')) {
+                        anime({
+                            targets: element,
+                            opacity: [0, 1],
+                            translateY: [30, 0],
+                            duration: 800,
+                            easing: 'easeOutQuart'
+                        });
+                    }
+                    
+                    if (element.classList.contains('slide-in-left')) {
+                        anime({
+                            targets: element,
+                            opacity: [0, 1],
+                            translateX: [-50, 0],
+                            duration: 800,
+                            easing: 'easeOutQuart'
+                        });
+                    }
+                    
+                    if (element.classList.contains('slide-in-right')) {
+                        anime({
+                            targets: element,
+                            opacity: [0, 1],
+                            translateX: [50, 0],
+                            duration: 800,
+                            easing: 'easeOutQuart'
+                        });
+                    }
+                    
+                    if (element.classList.contains('scale-in')) {
+                        anime({
+                            targets: element,
+                            opacity: [0, 1],
+                            scale: [0.8, 1],
+                            duration: 800,
+                            easing: 'easeOutQuart'
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initialize priority chart
+        const priorityChart = echarts.init(document.getElementById('priority-chart'));
+        const priorityOption = {
+            backgroundColor: 'transparent',
+            textStyle: {
+                color: '#ffffff'
+            },
+            tooltip: {
+                trigger: 'item',
+                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                borderColor: 'rgba(255, 255, 255, 0.2)',
+                textStyle: {
+                    color: '#ffffff'
+                }
+            },
+            legend: {
+                top: '5%',
+                left: 'center',
+                textStyle: {
+                    color: '#ffffff'
+                }
+            },
+            series: [
+                {
+                    name: '任务优先级分布',
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    avoidLabelOverlap: false,
+                    itemStyle: {
+                        borderRadius: 10,
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    },
+                    label: {
+                        show: false,
+                        position: 'center'
+                    },
+                    emphasis: {
+                        label: {
+                            show: true,
+                            fontSize: 20,
+                            fontWeight: 'bold',
+                            color: '#ffffff'
+                        }
+                    },
+                    labelLine: {
+                        show: false
+                    },
+                    data: [
+                        { value: 35, name: '高优先级', itemStyle: { color: '#ef4444' } },
+                        { value: 45, name: '中优先级', itemStyle: { color: '#f59e0b' } },
+                        { value: 20, name: '低优先级', itemStyle: { color: '#10b981' } }
+                    ]
+                }
+            ]
+        };
+        priorityChart.setOption(priorityOption);
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Resize chart on window resize
+        window.addEventListener('resize', () => {
+            priorityChart.resize();
+        });
+    </script>
+</body>
+</html>
+
